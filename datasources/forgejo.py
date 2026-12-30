@@ -21,7 +21,7 @@ from forgejo_client import (
     get_issue_comments,
     get_pull,
     get_repo,
-    get_wiki,
+    get_wiki_page,
     parse_extensions,
     parse_page_id,
     redact_credentials,
@@ -223,7 +223,7 @@ class ForgejoDataSource(OnlineDocumentDatasource):
         return render_pull(pull, comments, full_name=full_name), title
     
     def _wiki_content(self, base_url, token, owner, repo, page_title, full_name, ref=""):
-        entry = get_wiki(base_url, owner, repo, page_title, ref=ref or None, token=token)
+        entry = get_wiki_page(base_url, owner, repo, page_title, ref=ref or None, token=token)
         
         return (render_wiki(entry, full_name=full_name),
                 entry.get("title"))
