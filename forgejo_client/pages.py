@@ -116,7 +116,7 @@ def parse_page_id(page_id: str) -> ParsedPageId:
     if ":" not in page_id:
         raise ForgejoError(f"Malformed page_id: {page_id!r}")
     kind, rest = page_id.split(":", 1)
-    if kind not in {"repo", "file", "issue", "pr"}:
+    if kind not in {"repo", "file", "issue", "pr", "wiki"}:
         raise ForgejoError(f"Unsupported page type: {page_id!r}")
     if kind == "repo":
         repo_part, ref = _peel_ref(rest)
