@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .repos import decode_file_content
+from .repos import decode_file_content, wiki_content
 
 
 def render_repo(repo: dict[str, Any], readme_entry: dict[str, Any] | None,
