@@ -208,6 +208,33 @@ def build_pages(base_url: str, *, token: str | None, cap: PageCap | None = None,
                                  token=token, fetch=fetch, timeout=timeout))
     return pages
 
+def _wiki_pages(base_url: str, owner: str, name: str, full: str, cap: PageCap, *,
+                 token: str | None, fetch: Fetch, timeout: int) -> list[dict[str, Any]]:
+    """``issue:`` pages for one repo. ``NotFound`` -> none; auth/5xx propagate."""
+    try:
+        wikis = list_wiki(base_url, owner, name,
+                             token=token,
+                             fetch=fetch, timeout=timeout)
+    except NotFound:
+        return []
+    out: list[dict[str, Any]] = []
+    for wiki in wikis:
+    
+        out.append({
+            "page_id": f"wiki:{full}:{wiki["title"]}",
+            "page_name": f"{wiki["title"]}",
+            "type": "wiki",
+            "last_edited_time": str(wiki["last_commit"]),
+            "url": wiki["html_url"],
+            "metadata": {
+                "repository": full,
+                "author": (issue.get("last_commit") or {}).get("author", ""),
+            },
+        })
+    return out
+
+
+
 
 def _issue_pages(base_url: str, owner: str, name: str, full: str, cap: PageCap, *,
                  token: str | None, fetch: Fetch, timeout: int) -> list[dict[str, Any]]:
@@ -299,17 +326,11 @@ def build_repo_file_pages(base_url: str, owner: str, repo: str, *,
     effective_ref = explicit_ref or str(info.get("default_branch") or "").strip() or "HEAD"
     repo_ref = f"{full}@{explicit_ref}" if explicit_ref else full
     prefix = (path_prefix or "").strip().strip("/")
-
-    blobs = list_tree_blobs(base_url, owner, repo, effective_ref, token=token,
-                            fetch=fetch, timeout=timeout)
-    pages_options = {
-        "source": include_source,
-        "wiki": include_wiki
-    }
                           
     pages: list[dict[str, Any]] = []
-    for option in pages_options:
-        if not pages_options[option] continue
+    if include_source:
+        blobs = list_tree_blobs(base_url, owner, repo, effective_ref, token=token,
+                            fetch=fetch, timeout=timeout)
         for entry in blobs:
             path = str(entry.get("path") or "")
             if option == "source":
@@ -334,6 +355,9 @@ def build_repo_file_pages(base_url: str, owner: str, repo: str, *,
                 },
             })
 
+    if include_wiki:
+        pages.extend(_wiki_pages(base_url, owner, name, full, cap,
+                                  token=token, fetch=fetch, timeout=timeout))
     if include_issues:
         pages.extend(_issue_pages(base_url, owner, name, full, cap,
                                   token=token, fetch=fetch, timeout=timeout))
