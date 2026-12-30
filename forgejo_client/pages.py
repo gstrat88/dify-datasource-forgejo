@@ -320,7 +320,7 @@ def build_repo_file_pages(base_url: str, owner: str, repo: str, *,
                 if max_file_bytes is not None and isinstance(size, int) and size > max_file_bytes:
                     continue
             pages.append({
-                "page_id": f"file:{source}{repo_ref}:{path}",
+                "page_id": f"file:{repo_ref}:{path}",
                 "page_name": path,
                 "type": "file",
                 "last_edited_time": str(entry.get("sha") or ""),
