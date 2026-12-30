@@ -77,6 +77,7 @@ __all__ = [
     "render_issue",
     "render_pull",
     "render_repo",
+    "render_wiki",
     "request",
     "validate",
 ]
