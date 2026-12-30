@@ -334,14 +334,13 @@ def build_repo_file_pages(base_url: str, owner: str, repo: str, *,
                             fetch=fetch, timeout=timeout)
         for entry in blobs:
             path = str(entry.get("path") or "")
-            if option == "source":
-                if not path or not _matches_extension(path, extensions):
-                    continue
-                if prefix and not (path == prefix or path.startswith(prefix + "/")):
-                    continue
-                size = entry.get("size")
-                if max_file_bytes is not None and isinstance(size, int) and size > max_file_bytes:
-                    continue
+            if not path or not _matches_extension(path, extensions):
+                continue
+            if prefix and not (path == prefix or path.startswith(prefix + "/")):
+                continue
+            size = entry.get("size")
+            if max_file_bytes is not None and isinstance(size, int) and size > max_file_bytes:
+                continue
             pages.append({
                 "page_id": f"file:{repo_ref}:{path}",
                 "page_name": path,
