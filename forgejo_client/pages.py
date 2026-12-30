@@ -225,11 +225,11 @@ def _wiki_pages(base_url: str, owner: str, name: str, full: str, cap: PageCap, *
             "page_id": f"wiki:{full}:{wiki["title"]}",
             "page_name": f"{wiki["title"]}",
             "type": "wiki",
-            "last_edited_time": str(wiki["last_commit"]),
+            "last_edited_time": str(wiki["last_commit"]["sha"]),
             "url": wiki["html_url"],
             "metadata": {
                 "repository": full,
-                "author": (issue.get("last_commit") or {}).get("author", ""),
+                "author": wiki["last_commit"]["author"]["name"],
             },
         })
     return out
