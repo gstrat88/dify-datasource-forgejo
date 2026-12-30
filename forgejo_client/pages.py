@@ -309,6 +309,7 @@ def build_repo_file_pages(base_url: str, owner: str, repo: str, *,
                           
     pages: list[dict[str, Any]] = []
     for option in pages_options:
+        if not pages_options[option] continue
         for entry in blobs:
             path = str(entry.get("path") or "")
             if option == "source":
