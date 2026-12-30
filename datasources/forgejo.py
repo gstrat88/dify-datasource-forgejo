@@ -29,7 +29,7 @@ from forgejo_client import (
     render_issue,
     render_pull,
     render_repo,
-    render_wiki
+    render_wiki,
 )
 
 
