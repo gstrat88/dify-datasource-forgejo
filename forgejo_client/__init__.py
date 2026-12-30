@@ -39,10 +39,9 @@ from .repos import (
     get_repo,
     get_tree,
     get_version,
+    get_wiki_page,
     list_tree_blobs,
-    list_user_repos,
-    list_wiki_pages,
-    get_wiki_page
+    list_user_repos
 )
 from .validate import validate
 
@@ -66,6 +65,7 @@ __all__ = [
     "get_repo",
     "get_tree",
     "get_version",
+    "get_wiki",
     "list_issues",
     "list_pulls",
     "list_tree_blobs",
