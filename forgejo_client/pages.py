@@ -272,6 +272,8 @@ def _pull_pages(base_url: str, owner: str, name: str, full: str, cap: PageCap, *
 def build_repo_file_pages(base_url: str, owner: str, repo: str, *,
                           extensions: frozenset[str], ref: str | None = None,
                           path_prefix: str = "", max_file_bytes: int | None = None,
+                          include_source: bool = True,
+                          include_wiki: bool = False,
                           include_issues: bool = False, include_pulls: bool = False,
                           cap: PageCap | None = None, token: str | None = None,
                           fetch: Fetch = default_fetch, timeout: int = 30) -> list[dict[str, Any]]:
@@ -300,29 +302,36 @@ def build_repo_file_pages(base_url: str, owner: str, repo: str, *,
 
     blobs = list_tree_blobs(base_url, owner, repo, effective_ref, token=token,
                             fetch=fetch, timeout=timeout)
+    pages_options = {
+        "source": include_source,
+        "wiki": include_wiki
+    }
+                          
     pages: list[dict[str, Any]] = []
-    for entry in blobs:
-        path = str(entry.get("path") or "")
-        if not path or not _matches_extension(path, extensions):
-            continue
-        if prefix and not (path == prefix or path.startswith(prefix + "/")):
-            continue
-        size = entry.get("size")
-        if max_file_bytes is not None and isinstance(size, int) and size > max_file_bytes:
-            continue
-        pages.append({
-            "page_id": f"file:{repo_ref}:{path}",
-            "page_name": path,
-            "type": "file",
-            "last_edited_time": str(entry.get("sha") or ""),
-            "url": "",
-            "metadata": {
-                "repository": full,
-                "file_path": path,
-                "ref": effective_ref,
-                "blob_sha": str(entry.get("sha") or ""),
-            },
-        })
+    for option in pages_options:
+        for entry in blobs:
+            path = str(entry.get("path") or "")
+            if option == "source":
+                if not path or not _matches_extension(path, extensions):
+                    continue
+                if prefix and not (path == prefix or path.startswith(prefix + "/")):
+                    continue
+                size = entry.get("size")
+                if max_file_bytes is not None and isinstance(size, int) and size > max_file_bytes:
+                    continue
+            pages.append({
+                "page_id": f"file:{source}{repo_ref}:{path}",
+                "page_name": path,
+                "type": "file",
+                "last_edited_time": str(entry.get("sha") or ""),
+                "url": "",
+                "metadata": {
+                    "repository": full,
+                    "file_path": path,
+                    "ref": effective_ref,
+                    "blob_sha": str(entry.get("sha") or ""),
+                },
+            })
 
     if include_issues:
         pages.extend(_issue_pages(base_url, owner, name, full, cap,
