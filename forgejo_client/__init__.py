@@ -15,7 +15,6 @@ from .content import (
 )
 from .errors import ApiError, ForgejoError, NotFound, redact_credentials
 from .http import Fetch, default_fetch, request
-
 from .issues import (
     get_issue,
     get_issue_comments,
