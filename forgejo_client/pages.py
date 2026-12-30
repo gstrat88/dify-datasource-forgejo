@@ -213,7 +213,7 @@ def _wiki_pages(base_url: str, owner: str, name: str, full: str, cap: PageCap, *
                  token: str | None, fetch: Fetch, timeout: int) -> list[dict[str, Any]]:
     """``issue:`` pages for one repo. ``NotFound`` -> none; auth/5xx propagate."""
     try:
-        wikis = list_wiki(base_url, owner, name,
+        wikis = list_wiki_pages(base_url, owner, name,
                              token=token,
                              fetch=fetch, timeout=timeout)
     except NotFound:
