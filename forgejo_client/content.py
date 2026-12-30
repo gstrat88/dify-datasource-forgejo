@@ -108,7 +108,7 @@ def render_pull(pull: dict[str, Any], comments: list[dict[str, Any]],
 
 def render_wiki(entry: dict[str, Any], *, full_name: str) -> str:
     name = entry.get("title")
-    text = decode_file_content(entry)
+    text = decode_wiki_content(entry)
     body = text
     return f"# {name}\n\n{body}"
 
