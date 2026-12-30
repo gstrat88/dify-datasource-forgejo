@@ -1,4 +1,4 @@
-def list_wiki(base_url: str, owner: str, repo: str, ref: str, *,
+def list_wiki_pages(base_url: str, owner: str, repo: str, ref: str, *,
              page: int = 1, per_page: int = 1000,
              token: str | None = None, fetch: Fetch = default_fetch,
              timeout: int = 30) -> Any:
