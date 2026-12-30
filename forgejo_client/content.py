@@ -106,6 +106,11 @@ def render_pull(pull: dict[str, Any], comments: list[dict[str, Any]],
     _append_comments(lines, comments)
     return "\n".join(lines).rstrip() + "\n"
 
+def render_wiki(entry: dict[str, Any], *, full_name: str) -> str:
+    name = entry.get("title")
+    text = decode_file_content(entry)
+    body = text
+    return f"# {name}\n\n{body}"
 
 def _append_comments(lines: list[str], comments: list[dict[str, Any]]) -> None:
     if not comments:
