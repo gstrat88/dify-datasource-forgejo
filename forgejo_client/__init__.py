@@ -16,7 +16,8 @@ from .content import (
 from .errors import ApiError, ForgejoError, NotFound, redact_credentials
 from .http import Fetch, default_fetch, request
 from .wiki import (
-    list_wikis
+    list_wiki_pages,
+    get_wiki_page
 )
 from .issues import (
     get_issue,
