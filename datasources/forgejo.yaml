@@ -66,6 +66,15 @@ parameters:
     description:
       en_US: Skip files larger than this many kilobytes. 0 = no limit.
     form: form
+  - name: include_wiki
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Include Wiki
+    description:
+      en_US: Also ingest wiki of the repository (repository mode).
+    form: form
   - name: include_issues
     type: boolean
     required: false
