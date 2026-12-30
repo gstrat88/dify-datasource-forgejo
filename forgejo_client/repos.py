@@ -167,3 +167,18 @@ def decode_file_content(entry: dict[str, Any]) -> str | None:
         except Exception:  # noqa: BLE001
             return None
     return None
+
+def decode_wiki_content(entry: dict[str, Any]) -> str | None:
+    """Decode a base64 ``content_base64`` field from a contents file entry.
+
+    Returns ``None`` when the entry carries no decodable content (binary/large
+    files come without a ``content`` field, so the caller can fall back to the
+    download URL). A genuinely *empty* wiki has ``content_base64 == ""`` (a present but
+    empty field), which decodes to ``""`` — distinct from absent content.
+    """
+    content = entry.get("content_base64")
+    try: 
+        return base64.b64decode(content).decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        pass
+    return None
