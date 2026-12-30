@@ -110,6 +110,7 @@ class ForgejoDataSource(OnlineDocumentDatasource):
                     ref=str(params.get("ref") or "").strip() or None,
                     path_prefix=str(params.get("path_prefix") or "").strip(),
                     max_file_bytes=max_bytes,
+                    include_wiki=_as_bool(params.get("include_wiki")),
                     include_issues=_as_bool(params.get("include_issues")),
                     include_pulls=_as_bool(params.get("include_pulls")),
                     token=token,
