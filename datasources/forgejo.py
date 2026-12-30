@@ -152,6 +152,11 @@ class ForgejoDataSource(OnlineDocumentDatasource):
                                                      parsed.repo, parsed.extra, full_name,
                                                      parsed.ref)
                 page_type = "file"
+            elif parsed.kind == "wiki":
+                content, title = self._wiki_content(base_url, token, parsed.owner,
+                                                     parsed.repo, parsed.extra, full_name,
+                                                     parsed.ref)
+                page_type = "wiki"
             elif parsed.kind == "issue":
                 content, title = self._issue_content(base_url, token, parsed.owner,
                                                       parsed.repo, parsed.extra, full_name)
@@ -220,5 +225,5 @@ class ForgejoDataSource(OnlineDocumentDatasource):
     def _wiki_content(self, base_url, token, owner, repo, page_title, full_name, ref=""):
         entry = get_wiki(base_url, owner, repo, page_title, ref=ref or None, token=token)
         
-        return (render_wiki(entry, full_name=full_name, page_title=page_title),
+        return (render_wiki(entry, full_name=full_name),
                 entry.get("title"))
