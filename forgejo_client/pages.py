@@ -28,6 +28,7 @@ from .repos import (
     get_repo,
     list_tree_blobs,
     list_user_repos,
+    list_wiki
 )
 
 # Default file extensions ingested in repository file mode (see
