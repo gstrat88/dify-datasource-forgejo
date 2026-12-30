@@ -12,6 +12,7 @@ from .content import (
     render_issue,
     render_pull,
     render_repo,
+    render_wiki,
 )
 from .errors import ApiError, ForgejoError, NotFound, redact_credentials
 from .http import Fetch, default_fetch, request
