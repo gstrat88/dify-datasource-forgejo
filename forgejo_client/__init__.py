@@ -15,10 +15,7 @@ from .content import (
 )
 from .errors import ApiError, ForgejoError, NotFound, redact_credentials
 from .http import Fetch, default_fetch, request
-from .wiki import (
-    list_wiki_pages,
-    get_wiki_page
-)
+
 from .issues import (
     get_issue,
     get_issue_comments,
@@ -44,6 +41,8 @@ from .repos import (
     get_version,
     list_tree_blobs,
     list_user_repos,
+    list_wiki_pages,
+    get_wiki_page
 )
 from .validate import validate
 
