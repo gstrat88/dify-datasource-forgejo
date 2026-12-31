@@ -71,9 +71,9 @@ parameters:
     required: false
     default: false
     label:
-      en_US: Include Code
+      en_US: Exclude Code
     description:
-      en_US: Ingest code of repository (repository mode).
+      en_US: Do NOT Ingest code of repository (repository mode).
     form: form
   - name: include_wiki
     type: boolean
