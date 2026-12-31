@@ -135,7 +135,7 @@ def list_wiki_pages(base_url: str, owner: str, repo: str, *,
         token=token, fetch=fetch, timeout=timeout,
     )
                
-def get_wiki_page(base_url: str, owner: str, repo: str, page_title: str
+def get_wiki_page(base_url: str, owner: str, repo: str, page_title: str,
                  token: str | None = None, fetch: Fetch = default_fetch,
                  timeout: int = 30) -> Any:
     """Wiki page content
