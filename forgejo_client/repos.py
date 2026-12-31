@@ -135,8 +135,16 @@ def list_wiki_pages(base_url: str, owner: str, repo: str, *,
         token=token, fetch=fetch, timeout=timeout,
     )
                
-def get_wiki_page(page):
-  return None
+def get_wiki_page(base_url: str, owner: str, repo: str, page_title: str
+                 token: str | None = None, fetch: Fetch = default_fetch,
+                 timeout: int = 30) -> Any:
+    """Wiki page content
+    """  
+    return request(
+        base_url, "GET",
+        f"repos/{seg(owner)}/{seg(repo)}/wiki/page/{page_title}",
+        token=token, fetch=fetch, timeout=timeout,
+    )
 
 def find_readme_entry(listing: Any) -> dict[str, Any] | None:
     """Pick a README entry from a repo-root directory listing, or None."""
