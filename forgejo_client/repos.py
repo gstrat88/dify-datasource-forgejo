@@ -180,5 +180,5 @@ def decode_wiki_content(entry: dict[str, Any]) -> str | None:
     try: 
         return base64.b64decode(content).decode("utf-8", "replace")
     except Exception:  # noqa: BLE001
-        pass
+        return None
     return None
