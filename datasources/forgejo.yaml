@@ -66,10 +66,10 @@ parameters:
     description:
       en_US: Skip files larger than this many kilobytes. 0 = no limit.
     form: form
-  - name: include_source
+  - name: exclude_source
     type: boolean
     required: false
-    default: true
+    default: false
     label:
       en_US: Include Code
     description:
