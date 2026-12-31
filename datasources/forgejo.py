@@ -154,8 +154,7 @@ class ForgejoDataSource(OnlineDocumentDatasource):
                 page_type = "file"
             elif parsed.kind == "wiki":
                 content, title = self._wiki_content(base_url, token, parsed.owner,
-                                                     parsed.repo, parsed.extra, full_name,
-                                                     parsed.ref)
+                                                     parsed.repo, parsed.extra, full_name)
                 page_type = "wiki"
             elif parsed.kind == "issue":
                 content, title = self._issue_content(base_url, token, parsed.owner,
@@ -222,8 +221,8 @@ class ForgejoDataSource(OnlineDocumentDatasource):
         title = f"PR #{pull.get('number')}: {pull.get('title') or ''}"
         return render_pull(pull, comments, full_name=full_name), title
     
-    def _wiki_content(self, base_url, token, owner, repo, page_title, full_name, ref=""):
-        entry = get_wiki_page(base_url, owner, repo, page_title, ref=ref or None, token=token)
+    def _wiki_content(self, base_url, token, owner, repo, page_title, full_name):
+        entry = get_wiki_page(base_url, owner, repo, page_title, token=token)
         
         return (render_wiki(entry, full_name=full_name),
                 entry.get("title"))
